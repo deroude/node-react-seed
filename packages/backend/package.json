@@ -4,8 +4,8 @@
   "description": "Express Backend for the Express-React Seed",
   "main": "index.js",
   "scripts": {
-    "build": "rimraf dist && tsc",
-    "start": "ts-node-dev --respawn --pretty --transpile-only src/index.ts",
+    "build": "node init && rimraf dist && tsc",
+    "start": "node init && ts-node-dev --respawn --pretty --transpile-only src/index.ts",
     "migrate": "ts-node --transpile-only ./node_modules/typeorm/cli.js migration:run",
     "migrate:bootstrap": "ts-node --transpile-only ./node_modules/typeorm/cli.js migration:generate -n CreateDatabase",
     "test": "jest"
