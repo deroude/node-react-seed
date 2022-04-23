@@ -5,17 +5,19 @@
   "main": "index.js",
   "devDependencies": {
     "@openapitools/openapi-generator-cli": "^2.3.7",
+    "dotenv": "^8.2.0",
     "lerna": "^4.0.0",
+    "node-fetch": "^3.3.2",
     "swagger-cli": "^4.0.4",
-    "typescript":"^4.3.5"
+    "typescript": "^4.3.5"
   },
   "scripts": {
     "lerna:bootstrap": "lerna bootstrap",
     "lerna:ls": "lerna ls",
     "generate:spec": "swagger-cli bundle spec/api.yaml -o api-bundle.yaml -t yaml",
     "generate:api": "openapi-generator-cli generate -g typescript-fetch -i api-bundle.yaml -o ./packages/generated --additional-properties=typescriptThreePlus=true,withInterfaces=true && tsc --project tsconfig.openapi.json",
-    "build": "npm run generate:spec && npm run generate:api && lerna run build",
-    "start": "lerna run start --parallel"
+    "build": "node init && npm run generate:spec && npm run generate:api && lerna run build",
+    "start": "node init && lerna run start --parallel"
   },
   "repository": {
     "type": "git",
